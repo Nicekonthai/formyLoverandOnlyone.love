@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+
+    <!-- MOBILE + IPAD OPTIMIZE -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <meta name="theme-color" content="#ffb6e6">
+
+    <title>Orange Cat x Kuromi 💜</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+            -webkit-tap-highlight-color: transparent;
+
+            font-family: 'Mali', cursive;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at top left,
+                    rgba(255, 210, 240, 0.9),
+                    transparent 30%),
+
+                radial-gradient(circle at bottom right,
+                    rgba(215, 180, 255, 0.9),
+                    transparent 30%),
+
+                linear-gradient(135deg,
+                    #ffe5d0,
+                    #f7d8ff);
+
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* floating background */
+
+        body::before,
+        body::after {
+
+            content: "💜 ✨ 🐱 💖 🥺 💕";
+
+            position: fixed;
+
+            font-size: 24px;
+
+            opacity: 0.12;
+
+            white-space: nowrap;
+
+            z-index: 0;
+
+            animation: floatBg 25s linear infinite;
+
+            pointer-events: none;
+        }
+
+        body::after {
+            top: 70%;
+            animation-duration: 35s;
+        }
+
+        @keyframes floatBg {
+
+            from {
+                transform: translateX(-120%);
+            }
+
+            to {
+                transform: translateX(120vw);
+            }
+        }
+
+        /* floating glow */
+
+        .bg-blur {
+
+            position: fixed;
+
+            width: 350px;
+            height: 350px;
+
+            border-radius: 50%;
+
+            filter: blur(80px);
+
+            opacity: 0.35;
+
+            z-index: 0;
+
+            pointer-events: none;
+        }
+
+        .blur1 {
+
+            background: #ff9bd2;
+
+            top: -120px;
+            left: -100px;
+
+            animation: moveBlur 12s infinite alternate;
+        }
+
+        .blur2 {
+
+            background: #c084fc;
+
+            bottom: -120px;
+            right: -100px;
+
+            animation: moveBlur2 12s infinite alternate;
+        }
+
+        @keyframes moveBlur {
+
+            from {
+                transform: translate(0px, 0px);
+            }
+
+            to {
+                transform: translate(60px, 40px);
+            }
+        }
+
+        @keyframes moveBlur2 {
+
+            from {
+                transform: translate(0px, 0px);
+            }
+
+            to {
+                transform: translate(-60px, -30px);
+            }
+        }
+
+        .page {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding:
+                max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+
+            position: relative;
+
+            z-index: 5;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .card {
+
+            width: 100%;
+
+            max-width: 760px;
+
+            background: rgba(255, 255, 255, 0.45);
+
+            border: 2px solid rgba(255, 255, 255, 0.35);
+
+            backdrop-filter: blur(18px);
+
+            -webkit-backdrop-filter: blur(18px);
+
+            border-radius: 35px;
+
+            padding: 45px;
+
+            text-align: center;
+
+            box-shadow:
+                0 10px 40px rgba(255, 105, 180, 0.15),
+                0 0 40px rgba(255, 255, 255, 0.2);
+
+            position: relative;
+
+            overflow: hidden;
+
+            animation:
+                fadeUp 1s ease,
+                pulseCard 5s ease-in-out infinite;
+        }
+
+        .card::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.35),
+                    transparent);
+
+            transform: translateX(-100%);
+
+            animation: shine 5s infinite;
+        }
+
+        .card::after {
+
+            content: "💜";
+
+            position: absolute;
+
+            top: 18px;
+            right: 22px;
+
+            font-size: 24px;
+
+            opacity: 0.3;
+        }
+
+        @keyframes shine {
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @keyframes pulseCard {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.01);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        h1 {
+
+            font-size: clamp(2rem, 5vw, 3rem);
+
+            color: #ff7b54;
+
+            margin-bottom: 20px;
+
+            line-height: 1.3;
+
+            text-shadow:
+                0 0 18px rgba(255, 123, 84, 0.4),
+                0 0 30px rgba(255, 105, 180, 0.25);
+
+            animation: glowTitle 2s infinite alternate;
+        }
+
+        h2 {
+
+            font-size: clamp(1.5rem, 4vw, 2rem);
+
+            color: #a855f7;
+
+            margin-bottom: 15px;
+
+            line-height: 1.4;
+        }
+
+        @keyframes glowTitle {
+
+            from {
+
+                text-shadow:
+                    0 0 10px rgba(255, 123, 84, 0.2);
+            }
+
+            to {
+
+                text-shadow:
+                    0 0 25px rgba(255, 123, 84, 0.55),
+                    0 0 40px rgba(255, 105, 180, 0.35);
+            }
+        }
+
+        p {
+
+            font-size: clamp(1rem, 2.7vw, 1.2rem);
+
+            line-height: 2;
+
+            color: #444;
+
+            margin-bottom: 25px;
+        }
+
+        .gif-box {
+            margin-bottom: 20px;
+        }
+
+        .gif-pair {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 20px;
+
+            flex-wrap: wrap;
+        }
+
+        .gif-box img {
+
+            width: min(180px, 38vw);
+
+            max-width: 100%;
+
+            border-radius: 28px;
+
+            animation:
+                float 3s ease-in-out infinite;
+
+            box-shadow:
+                0 12px 35px rgba(255, 105, 180, 0.22);
+
+            transition: 0.4s;
+        }
+
+        .gif-box img:hover {
+
+            transform:
+                scale(1.08) rotate(2deg);
+
+            box-shadow:
+                0 20px 45px rgba(255, 105, 180, 0.35);
+        }
+
+        button {
+
+            border: none;
+
+            padding: 15px 32px;
+
+            border-radius: 999px;
+
+            font-size: 1rem;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            margin: 10px;
+
+            transition: 0.35s;
+
+            position: relative;
+
+            overflow: hidden;
+
+            min-width: 150px;
+
+            touch-action: manipulation;
+        }
+
+        button::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.45),
+                    transparent);
+
+            transform: translateX(-100%);
+        }
+
+        button:hover::before {
+
+            animation: btnShine 1s;
+        }
+
+        @keyframes btnShine {
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .yes {
+
+            background:
+                linear-gradient(135deg,
+                    #ff69b4,
+                    #ff8dc7);
+
+            color: white;
+
+            box-shadow:
+                0 10px 30px rgba(255, 105, 180, 0.4);
+
+            animation:
+                pulseLove 1.4s infinite;
+        }
+
+        .yes:hover {
+            transform: scale(1.12);
+        }
+
+        .next {
+
+            background:
+                linear-gradient(135deg,
+                    #ffb347,
+                    #ffd36e);
+
+            color: white;
+
+            box-shadow:
+                0 10px 25px rgba(255, 179, 71, 0.35);
+        }
+
+        .next:hover {
+            transform: scale(1.08);
+        }
+
+        .skip-btn {
+
+            margin-top: 20px;
+
+            background:
+                linear-gradient(135deg,
+                    #a855f7,
+                    #d28cff);
+
+            color: white;
+
+            border: none;
+
+            padding: 14px 28px;
+
+            border-radius: 999px;
+
+            font-size: 1rem;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 10px 25px rgba(168, 85, 247, 0.25);
+        }
+
+        .skip-btn:hover {
+
+            transform: scale(1.08);
+        }
+
+        @keyframes pulseLove {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes float {
+
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(40px) scale(0.95);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0px) scale(1);
+            }
+        }
+
+        #countdownOverlay {
+
+            position: fixed;
+
+            inset: 0;
+
+            background:
+                radial-gradient(circle at top left,
+                    rgba(255, 210, 240, 0.9),
+                    transparent 30%),
+
+                radial-gradient(circle at bottom right,
+                    rgba(215, 180, 255, 0.9),
+                    transparent 30%),
+
+                linear-gradient(135deg,
+                    #ffd8f0,
+                    #f0d4ff);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            z-index: 99999;
+
+            padding: 20px;
+        }
+
+        .countdown-card {
+
+            width: 100%;
+
+            max-width: 520px;
+
+            background: rgba(255, 255, 255, 0.55);
+
+            border-radius: 35px;
+
+            padding: 45px;
+
+            text-align: center;
+
+            backdrop-filter: blur(18px);
+
+            -webkit-backdrop-filter: blur(18px);
+
+            box-shadow:
+                0 10px 40px rgba(255, 105, 180, 0.2);
+
+            animation:
+                fadeUp 1s ease,
+                pulseCard 5s infinite;
+        }
+
+        .countdown-gif {
+
+            width: min(190px, 55vw);
+
+            border-radius: 24px;
+
+            margin-bottom: 20px;
+
+            animation: float 3s ease-in-out infinite;
+        }
+
+        #countdown {
+
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+
+            font-weight: bold;
+
+            color: #ff69b4;
+
+            margin-bottom: 10px;
+
+            text-shadow:
+                0 0 20px rgba(255, 105, 180, 0.35);
+        }
+
+        .small-text {
+
+            color: #777;
+
+            font-size: 0.95rem;
+        }
+
+        .heart {
+
+            position: fixed;
+
+            bottom: -20px;
+
+            pointer-events: none;
+
+            z-index: 999;
+
+            animation: fly 6s linear forwards;
+        }
+
+        @keyframes fly {
+
+            to {
+
+                transform:
+                    translateY(-120vh) rotate(360deg);
+
+                opacity: 0;
+            }
+        }
+
+        .love-glow {
+
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+
+            from {
+
+                box-shadow:
+                    0 0 20px rgba(255, 105, 180, 0.2);
+            }
+
+            to {
+
+                box-shadow:
+                    0 0 60px rgba(255, 105, 180, 0.55);
+            }
+        }
+
+        /* FLOATING LOVE TEXT */
+
+        .love-text {
+
+            position: fixed;
+
+            bottom: 15px;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            color: rgba(255, 255, 255, 0.9);
+
+            font-size: clamp(0.8rem, 2vw, 1rem);
+
+            letter-spacing: 2px;
+
+            z-index: 10;
+
+            text-shadow:
+                0 0 15px rgba(255, 255, 255, 0.6);
+
+            animation:
+                loveFade 2s infinite alternate;
+        }
+
+        @keyframes loveFade {
+
+            from {
+                opacity: 0.4;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .page {
+
+                padding:
+                    max(15px, env(safe-area-inset-top)) 15px max(15px, env(safe-area-inset-bottom));
+            }
+
+            .card {
+
+                padding: 30px 20px;
+
+                border-radius: 28px;
+            }
+
+            .countdown-card {
+
+                padding: 30px 20px;
+
+                border-radius: 28px;
+            }
+
+            .gif-pair {
+
+                gap: 14px;
+            }
+
+            .gif-box img {
+
+                width: min(140px, 38vw);
+            }
+
+            button {
+
+                width: 100%;
+
+                max-width: 320px;
+
+                margin: 8px auto;
+
+                display: block;
+
+                font-size: 0.95rem;
+            }
+
+            .love-text {
+
+                bottom: 10px;
+
+                width: 100%;
+
+                text-align: center;
+
+                padding: 0 10px;
+            }
+        }
+
+        /* IPAD */
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+
+            .card {
+
+                max-width: 700px;
+            }
+
+            .gif-box img {
+
+                width: 160px;
+            }
+
+            h1 {
+
+                font-size: 2.6rem;
+            }
+        }
+
+        /* LANDSCAPE PHONE */
+
+        @media (max-height: 500px) and (orientation: landscape) {
+
+            .page {
+
+                padding: 20px;
+            }
+
+            .card {
+
+                padding: 20px;
+            }
+
+            .gif-box img {
+
+                width: 100px;
+            }
+
+            h1 {
+
+                font-size: 1.8rem;
+            }
+
+            p {
+
+                line-height: 1.6;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- FLOATING BLUR -->
+    <div class="bg-blur blur1"></div>
+    <div class="bg-blur blur2"></div>
+
+    <!-- FLOATING TEXT -->
+    <div class="love-text">
+        Orange Cat x Kuromi 💜 ✨ 🥺 💖
+    </div>
+
+    <!-- COUNTDOWN -->
+
+    <div id="countdownOverlay">
+
+        <div class="countdown-card">
+
+            <img src="kuromi-heart.gif" class="countdown-gif">
+
+            <h1>เซอร์ไพรส์ยังไม่เปิดน้า 💜</h1>
+
+            <p>
+                เว็บนี้จะเปิดในวันที่<br>
+                <b>13 พฤษภาคม 2026 เวลา 00:00</b>
+            </p>
+
+            <div id="countdown">
+                00 : 00 : 00 : 00
+            </div>
+
+            <span class="small-text">
+                Days : Hours : Minutes : Seconds
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- PAGE 1 -->
+
+    <section class="page" id="page1">
+
+        <div class="card">
+
+            <div class="gif-box gif-pair">
+
+                <img src="orange-cat.gif">
+
+                <img src="kuromi-hi.gif">
+
+            </div>
+
+            <h1>Orange Cat x Kuromi 💜</h1>
+
+            <p>
+                ผมมีอะไรอยากจะบอกพี่มาสักพักแล้ว<br>
+                แต่ไม่รู้จะเริ่มยังไงดี 🥺
+            </p>
+
+            <button class="next" onclick="nextPage(2)">
+                เริ่มเลย ✨
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- PAGE 2 -->
+
+    <section class="page hidden" id="page2">
+
+        <div class="card">
+
+            <div class="gif-box">
+
+                <img src="orange-cat.gif">
+
+            </div>
+
+            <h2>นี่คือข้อความในใจของผม 💌</h2>
+
+            <p>
+                ตั้งแต่ได้คุยกับพี่<br>
+                ทุกวันของผมมันมีความสุขขึ้นมากเลย
+            </p>
+
+            <button class="next" onclick="nextPage(3)">
+                ต่อไป 💫
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- PAGE 3 -->
+
+    <section class="page hidden" id="page3">
+
+        <div class="card">
+
+            <div class="gif-box gif-pair">
+
+                <img src="orange-cat.gif">
+
+                <img src="kuromi-hi.gif">
+
+            </div>
+
+            <h2>ความรู้สึกจริงๆของผม 🌸</h2>
+
+            <p>
+                พี่เข้ามาเติมเต็มหลายอย่างในชีวิตผม<br>
+                ทำให้ผมอยากพัฒนาตัวเองมากขึ้น<br>
+                แล้วผมก็อยากมีพี่อยู่ในทุกๆวันต่อจากนี้
+            </p>
+
+            <button class="next" onclick="nextPage(4)">
+                อีกนิด 👀
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- PAGE 4 -->
+
+    <section class="page hidden" id="page4">
+
+        <div class="card">
+
+            <div class="gif-box">
+
+                <img src="kuromi-heart.gif">
+
+            </div>
+
+            <h2>ขอบคุณจริงๆนะคับ 💖</h2>
+
+            <p>
+                ผมรักพี่ในแบบที่พี่เป็นเลยนะ<br>
+                อยู่ด้วยแล้วผมhappyมากเลย 🥺
+            </p>
+
+            <button class="next" onclick="nextPage(5)">
+                เปิดข้อความสุดท้าย ✨
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- PAGE 5 -->
+
+    <section class="page hidden" id="page5">
+
+        <div class="card">
+
+            <div class="gif-box">
+
+                <img src="kuromi-final.gif">
+
+            </div>
+
+            <h1>
+                พี่อยากเป็นแฟนกับผมไหมคับ 💜
+            </h1>
+
+            <button class="yes" onclick="showLovePage()">
+                YES 🥺
+            </button>
+
+            <button class="next" onclick="nextPage(7)">
+                ขอคิดก่อน 😳
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- PAGE 6 -->
+
+    <section class="page hidden" id="page6">
+
+        <div class="card love-glow">
+
+            <div class="gif-box">
+
+                <img src="kuromi-final.gif">
+
+            </div>
+
+            <h1>เย้ 💖</h1>
+
+            <p>
+                ผมรักพี่มากๆเลยนะคับ<br>
+                อยู่ด้วยกันไปนานๆนะ 🐱✨
+            </p>
+
+            <button class="next" onclick="nextPage(1)">
+                เริ่มใหม่ 🔄
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- PAGE 7 -->
+
+    <section class="page hidden" id="page7">
+
+        <div class="card">
+
+            <div class="gif-box">
+
+                <img src="orange-cat.gif">
+
+            </div>
+
+            <h2>แน่ใจแล้วจริงๆหรอ 🥺</h2>
+
+            <p>
+                พี่ลองคิดอีกทีได้ไหมคับบ
+            </p>
+
+            <button class="next" onclick="changeButtonText()">
+                ผมจะรอพี่ต่อไปนะคับ 💜
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- PAGE 8 -->
+
+    <section class="page hidden" id="page8">
+
+        <div class="card">
+
+            <div class="gif-box gif-pair">
+
+                <img src="orange-cat.gif" style="width:120px;">
+
+                <img src="kuromi-cute.gif" style="width:120px;">
+
+            </div>
+
+            <h2>ข้อความสุดท้าย 💌</h2>
+
+            <p>
+                ไม่เขินอยู่ได้ไหมคับ 🥺💜
+            </p>
+
+            <button class="next" onclick="nextPage(1)">
+                เริ่มใหม่ 🔄
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- MUSIC -->
+
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mp3">
+    </audio>
+
+    <script>
+
+        function nextPage(pageNumber) {
+
+            const pages =
+                document.querySelectorAll('.page');
+
+            pages.forEach(page => {
+                page.classList.add('hidden');
+            });
+
+            document.getElementById(
+                'page' + pageNumber
+            ).classList.remove('hidden');
+
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+
+            document.getElementById(
+                "bgMusic"
+            ).play().catch(() => { });
+
+        }
+
+        function showLovePage() {
+
+            nextPage(6);
+
+            createExplosion();
+
+        }
+
+        function changeButtonText() {
+
+            const button =
+                document.querySelector(
+                    '#page7 .next'
+                );
+
+            button.innerText =
+                'แบบคิดดีแล้วหรอ 🥺';
+
+            button.onclick = function () {
+
+                nextPage(8);
+
+            };
+        }
+
+        function createHeart() {
+
+            const heart =
+                document.createElement('div');
+
+            heart.classList.add('heart');
+
+            const emojis =
+                ['💖', '💜', '✨', '🐱', '🥺', '💕'];
+
+            heart.innerHTML =
+                emojis[
+                Math.floor(
+                    Math.random() *
+                    emojis.length
+                )
+                ];
+
+            heart.style.left =
+                Math.random() * 100 + 'vw';
+
+            heart.style.fontSize =
+                (Math.random() * 20 + 20)
+                + 'px';
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+
+                heart.remove();
+
+            }, 6000);
+        }
+
+        setInterval(createHeart, 500);
+
+        function createExplosion() {
+
+            for (let i = 0; i < 40; i++) {
+
+                setTimeout(() => {
+
+                    createHeart();
+
+                }, i * 100);
+
+            }
+        }
+
+        const targetDate =
+            new Date(2026, 4, 13, 0, 0, 0);
+
+        const overlay =
+            document.getElementById(
+                'countdownOverlay'
+            );
+
+        const countdown =
+            document.getElementById(
+                'countdown'
+            );
+
+        function updateCountdown() {
+
+            const now = new Date();
+
+            const diff =
+                targetDate - now;
+
+            if (diff <= 0) {
+
+                overlay.style.display =
+                    'none';
+
+                clearInterval(timer);
+
+                return;
+            }
+
+            const days =
+                Math.floor(
+                    diff /
+                    (1000 * 60 * 60 * 24)
+                );
+
+            const hours =
+                Math.floor(
+                    (
+                        diff %
+                        (1000 * 60 * 60 * 24)
+                    ) /
+                    (1000 * 60 * 60)
+                );
+
+            const minutes =
+                Math.floor(
+                    (
+                        diff %
+                        (1000 * 60 * 60)
+                    ) /
+                    (1000 * 60)
+                );
+
+            const seconds =
+                Math.floor(
+                    (
+                        diff %
+                        (1000 * 60)
+                    ) / 1000
+                );
+
+            countdown.innerText =
+
+                `${String(days).padStart(2, '0')} : ` +
+
+                `${String(hours).padStart(2, '0')} : ` +
+
+                `${String(minutes).padStart(2, '0')} : ` +
+
+                `${String(seconds).padStart(2, '0')}`;
+        }
+
+        updateCountdown();
+
+        const timer =
+            setInterval(updateCountdown, 1000);
+
+    </script>
+
+</body>
+
+</html>
